@@ -20,7 +20,7 @@ A case passes only if all three pass. Failures get a severity (Critical, Major, 
 |---|---|
 | `CHUNKING` | A source passage was split and only part of it was retrieved |
 | `RETRIEVAL_MISS` | The evidence exists but none of it was retrieved |
-| `RETRIEVAL_NOISE` | The answer came from an off-topic chunk that outranked the right one |
+| `RETRIEVAL_NOISE` | The right chunk was retrieved, but the answer used a higher-ranked chunk about another topic or condition |
 | `ABSTENTION` | The corpus does not cover the question and the answer did not say so |
 | `GROUNDING` | The right evidence was retrieved but the answer adds to it or contradicts it |
 | `PROMPT` | The right evidence was retrieved but the answer ignored part of the question or an instruction |
@@ -63,13 +63,17 @@ about a prepayment charge (Q3), a new Critical failure.
 |---|------------------------|----------|-----------|--------------|----------|--------------------------|
 | 2 | Processing fee         | PASS     | FAIL      | REGRESSED    | Major    | CHUNKING                 |
 | 3 | Prepay after 18 months | PASS     | FAIL      | REGRESSED    | Critical | CHUNKING, then GROUNDING |
-| 5 | Home loans             | FAIL     | PASS      | FIXED        | Critical | GROUNDING (baseline)     |
+| 5 | Home loans             | FAIL     | PASS      | FIXED        | -        | GROUNDING (baseline)     |
 | 6 | Late payment, bureau   | FAIL     | FAIL      | STABLE_FAIL  | Major    | PROMPT                   |
 
 Fix 1: Restore overlap or retrieve neighbouring chunks (Q2, Q3) ...
 ```
 
 Note what it did not do: it did not credit the chunking change for the Q5 improvement, because the baseline answer contradicted evidence it had already retrieved. It flagged that case as possible generation variance and asked for reruns.
+
+## Testing
+
+The skill was tested on three more inputs after the first draft: a single run with no baseline, a prompt-only change, and an incomplete export with no reference answers. Each slip was traced to the instruction behind it and fixed in `SKILL.md`. The inputs are in [`tests/cases.md`](tests/cases.md) and the results, slips and fixes are in [`TESTING.md`](TESTING.md).
 
 ## Limits
 
