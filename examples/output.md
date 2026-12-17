@@ -20,7 +20,7 @@ Sample is too small for rate claims; treat this as a diagnostic, not a benchmark
 | 2 | Processing fee | PASS | FAIL | REGRESSED | Major | CHUNKING |
 | 3 | Prepay after 18 months | PASS | FAIL | REGRESSED | Critical | CHUNKING, then GROUNDING |
 | 4 | Max loan, salary account | PASS | PASS | STABLE_PASS | - | - |
-| 5 | Home loans | FAIL | PASS | FIXED | Critical in baseline | GROUNDING (baseline) |
+| 5 | Home loans | FAIL | PASS | FIXED | - | GROUNDING (baseline) |
 | 6 | Late payment and bureau reporting | FAIL | FAIL | STABLE_FAIL | Major | PROMPT |
 
 ## Findings
@@ -31,7 +31,7 @@ Sample is too small for rate claims; treat this as a diagnostic, not a benchmark
 
 **Q6 (STABLE_FAIL, Major).** Both runs retrieved the chunk holding both facts (A-3, B-7), yet both answers give the 2% charge and leave out the bureau reporting after 30 days. All evidence was present, so this is PROMPT: the answer drops the second half of a two-part question. It is not caused by the chunking change.
 
-**Q5 (FIXED, baseline Critical).** Run A retrieved A-3, which says the policy covers personal loans only, yet answered that home loans are available. That contradicts retrieved text (GROUNDING). Run B answered correctly from B-8. The retrieved chunks differ between runs, but both runs had the evidence available. Do not credit the chunking change: this may be generation variance.
+**Q5 (FIXED).** The baseline failure was Critical. Run A retrieved A-3, which says the policy covers personal loans only, yet answered that home loans are available. That contradicts retrieved text (GROUNDING). Run B answered correctly from B-8. The retrieved chunks differ between runs, but both runs had the evidence available. Do not credit the chunking change: this may be generation variance.
 
 ## Fixes
 
